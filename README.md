@@ -8,6 +8,7 @@ Here is the complete ordered list of steps:
 1. Fork my repo and clone it to your work area.  
 2. Create a CMake build structure where the build happens in `./build` and all source is under `./src`.  
 2a.  make sure it builds for windows and linux
+2b.  i gave you a build.sh script to help switching between targets
 3. Make sure Raylib is installed and referenced by your CMake file.  
 4. Your main program should be `./src/main.cpp`.  
 5. In `main`, initialize the screen, create an app run loop that waits for ESC, then clean up.  
