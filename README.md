@@ -107,6 +107,7 @@ missile-command/
 - ESC: quit
 
 ## Future Extensions (optional after core is working)
+- expand to multi player
 - port it to WASM (requires Emscripten)
 - Sound effects / music
 - Particle improvements for explosions
