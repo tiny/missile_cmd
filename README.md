@@ -14,8 +14,8 @@ Here is the complete ordered list of steps:
 6. In the main loop, call your render function.  
 7. Inside the render function, divide the work into stubs: `draw_background`, `draw_cities`, `draw_enemies`, `draw_missiles`, `draw_explosions`, `draw_site`, and `draw_hud` (fill them in later).  
 8. Implement background, cities, and site; the site (crosshair / targeting reticle) moves with the mouse.  
-9. The player has 3 cities, each with its own missiles.  
-10. The user has 3 buttons to press (choose the keys); each button fires a missile from the associated city toward the current position of the site, where it will explode.  
+9. The player has 3-6 cities, each with its own missiles.  
+10. The user has 3-6 buttons to press (choose the keys); each button fires a missile from the associated city toward the current position of the site, where it will explode.  
 11. Implement firing a missile and `draw_missiles`. If a missile hits an explosion or a city, that missile explodes.  
 12. Implement enemies and `draw_enemies`. Enemies are planes that drop missiles heading toward a city. Some missiles splinter into 3–6 other missiles that fan out to new targets.  
 13. Implement the HUD; show number of lives and score.  
