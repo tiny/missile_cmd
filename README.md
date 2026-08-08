@@ -1,7 +1,11 @@
+![logo](./art/screen_logo.png)
+
 **Missile Command – C++ OOP Project**  
 Graphical solo game implementation using Raylib to practice object-oriented design.
 
 you will learn c/c++, polymorphism, object-oriented design, polymorphic containers, real-time graphics, and keyboard handling.
+
+![splash](./art/splash_01.png)
 
 Here is the complete ordered list of steps:
 ```
@@ -19,12 +23,15 @@ Here is the complete ordered list of steps:
 10. The user has 3-6 buttons to press (choose the keys); each button fires a missile from the associated city toward the current position of the site, where it will explode.  
 11. Implement firing a missile and `draw_missiles`. If a missile hits an explosion or a city, that missile explodes.  
 12. Implement enemies and `draw_enemies`. Enemies are planes that drop missiles heading toward a city. Some missiles splinter into 3–6 other missiles that fan out to new targets.  
+12a.  Enemy missiles will also come from 'the sky' at random locations heading to a random city
+12b.  Some enemy missiles may target a city that is already gone; but it could also splinter
 13. Implement the HUD; show number of lives and score.  
 14. Implement levels. A level is defined by the number of enemies destroyed; each level increases the number of enemies, number of missiles, and speed.
+15.  Game ends when all cities are destroyed; sped up missile dump; huge explosion
 
 ```
 
-### README.md (ready to copy into the repo root)
+![screen1](./art/screen01.png)
 
 ```markdown
 # Missile Command
@@ -86,6 +93,8 @@ missile-command/
     - Each successive level increases the number of enemies, the number of missiles they drop, and their speed
 ```
 
+![screen2](./art/screen02.png)
+
 ## Building & Running
 ```bash
 ./build.sh
@@ -104,5 +113,5 @@ missile-command/
 - High-score persistence
 - More sophisticated enemy AI / wave patterns
 
-
+![the_end](./art/the_end.png)
 
