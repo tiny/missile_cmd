@@ -7,6 +7,8 @@ you will learn c/c++, polymorphism, object-oriented design, polymorphic containe
 
 ![splash](./art/splash_01.png)
 
+You're implementing a Missile Command work-alike.  [Gameplay video] https://www.youtube.com/watch?v=GSkJf8wG-L8
+
 Here is the complete ordered list of steps:
 ```
 1. Fork my repo and clone it to your work area.  
