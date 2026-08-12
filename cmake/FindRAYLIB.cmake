@@ -37,6 +37,10 @@ find_path(RAYLIB_INCLUDE_DIR raylib.h
     PATHS 
         ${CMAKE_SOURCE_DIR}/../raylib/src
         ${CMAKE_SOURCE_DIR}/../raylib/include
+        ${CMAKE_SOURCE_DIR}/../raylib/build-wasm/raylib/include
+        ${CMAKE_SOURCE_DIR}/../raylib/build-wasm/include
+        ${CMAKE_SOURCE_DIR}/../raylib/build/wasm/raylib/include
+        ${CMAKE_SOURCE_DIR}/../raylib/build/wasm/include
         /usr/include 
         /usr/local/include
         ${CMAKE_SOURCE_DIR}/external/raylib-src/src
@@ -50,6 +54,10 @@ find_library(RAYLIB_LIBRARY NAMES raylib
         ${CMAKE_SOURCE_DIR}/../raylib/build/raylib
         ${CMAKE_SOURCE_DIR}/../raylib/build/raylib/lib
         ${CMAKE_SOURCE_DIR}/../raylib/build/lib
+        ${CMAKE_SOURCE_DIR}/../raylib/build-wasm/raylib
+        ${CMAKE_SOURCE_DIR}/../raylib/build-wasm/raylib/lib
+        ${CMAKE_SOURCE_DIR}/../raylib/build/wasm/raylib
+        ${CMAKE_SOURCE_DIR}/../raylib/build/wasm/raylib/lib
         ${CMAKE_SOURCE_DIR}/../raylib/lib
         /usr/lib 
         /usr/local/lib

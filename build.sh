@@ -7,8 +7,9 @@
 #   windows     - Windows (stub implementation)
 #   android     - Android (stub implementation)
 #   ios         - iOS (stub implementation)
-#   clean       - Remove build/ directory (keeps external dependencies)
-#   clean-all   - Remove build/ and .deps/ (full clean)
+#   wasm        - WebAssembly (Emscripten) build
+#   clean       - Remove configured build directories (keeps external dependencies)
+#   clean-all   - Remove all build directories and .deps/ (full clean)
 #
 # BUILD_TYPE (default: release):
 #   release     - Optimized release build
@@ -19,6 +20,7 @@
 #   ./build.sh linux debug        # Linux Debug
 #   ./build.sh windows release    # Windows Release
 #   ./build.sh android            # Android Release (default)
+#   ./build.sh wasm               # WebAssembly Release
 #   ./build.sh clean              # Clean build artifacts
 #   ./build.sh clean-all          # Full cleanup including deps
 #
@@ -41,8 +43,9 @@ show_help() {
     echo "  windows     - Windows (stub implementation)"
     echo "  android     - Android (stub implementation)"
     echo "  ios         - iOS (stub implementation)"
-    echo "  clean       - Remove build/ directory (keeps .deps/)"
-    echo "  clean-all   - Remove build/ and .deps/ directories"
+    echo "  wasm        - WebAssembly (Emscripten) build"
+    echo "  clean       - Remove configured build directories (keeps .deps/)"
+    echo "  clean-all   - Remove all build directories and .deps/"
     echo ""
     echo "BUILD_TYPE Options:"
     echo "  release     - Optimized release build (default)"
@@ -77,6 +80,9 @@ normalize_platform() {
         ios|iphone)
             echo "iOS"
             ;;
+        wasm|webassembly|emscripten)
+            echo "WebAssembly"
+            ;;
         *)
             echo ""
             ;;
@@ -98,6 +104,30 @@ normalize_build_type() {
     esac
 }
 
+# Map a platform to its output directory
+get_build_dir() {
+    case "${1,,}" in
+        linux)
+            echo "build"
+            ;;
+        windows|win|win32)
+            echo "build-win"
+            ;;
+        android)
+            echo "build-android"
+            ;;
+        ios|iphone)
+            echo "build-ios"
+            ;;
+        wasm|webassembly|emscripten)
+            echo "build-wasm"
+            ;;
+        *)
+            echo "build"
+            ;;
+    esac
+}
+
 # Parse first argument
 if [[ -n "${1}" ]]; then
     case "${1,,}" in
@@ -106,19 +136,19 @@ if [[ -n "${1}" ]]; then
             exit 0
             ;;
         clean)
-            echo "Cleaning build directory..."
+            echo "Cleaning configured build directories..."
             echo "Note: External dependencies cached in .deps/ will be preserved"
-            rm -rf build
+            rm -rf build build-win build-android build-ios build-wasm
             echo "Clean complete. Cached dependencies in ./.deps/"
             exit 0
             ;;
         clean-all)
-            echo "Full cleanup (build/ and .deps/)..."
-            rm -rf build .deps
+            echo "Full cleanup (all build directories and .deps/)..."
+            rm -rf build build-win build-android build-ios build-wasm .deps
             echo "Full cleanup complete. Next build will fetch all dependencies fresh."
             exit 0
             ;;
-        linux|windows|android|ios|win|win32|iphone)
+        linux|windows|android|ios|wasm|webassembly|emscripten|win|win32|iphone)
             PLATFORM=$(normalize_platform "$1")
             if [[ -z "$PLATFORM" ]]; then
                 echo "Error: Unknown platform '$1'"
@@ -155,6 +185,16 @@ fi
 
 # Use defaults if not specified
 : ${BUILD_TYPE:="Release"}
+BUILD_DIR="$(get_build_dir "$PLATFORM")"
+
+if [[ "${PLATFORM,,}" == "webassembly" || "${PLATFORM,,}" == "wasm" ]]; then
+    if ! command -v emcmake >/dev/null 2>&1; then
+        echo "Error: Emscripten is required for the wasm target."
+        echo "Install emscripten and ensure 'emcmake' is on your PATH."
+        echo "Example: source /path/to/emsdk/emsdk_env.sh"
+        exit 1
+    fi
+fi
 
 echo ""
 echo "=========================================="
@@ -162,6 +202,7 @@ echo "Visual AI Build Configuration"
 echo "=========================================="
 echo "Platform:     $PLATFORM"
 echo "Build Type:   $BUILD_TYPE"
+echo "Build Dir:    ./$BUILD_DIR"
 echo "Cache Dir:    ./.deps/"
 echo ""
 
@@ -172,22 +213,32 @@ if [[ -f ./check_deps.sh ]]; then
 fi
 echo ""
 
-# Create build directory if it doesn't exist
-mkdir -p build
+# Create platform build directory if it doesn't exist
+mkdir -p "$BUILD_DIR"
 
 # Configure with CMake
 echo "Configuring CMake..."
 echo "  Platform: $PLATFORM"
 echo "  Build type: $BUILD_TYPE"
+echo "  Build dir: ./$BUILD_DIR"
 echo "  Dependency cache: ./.deps/"
-cmake -B build \
-    -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
-    -DTARGET_PLATFORM=$PLATFORM
+
+if [[ "${PLATFORM,,}" == "webassembly" || "${PLATFORM,,}" == "wasm" ]]; then
+    emcmake cmake -B "$BUILD_DIR" \
+        -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
+        -DTARGET_PLATFORM=$PLATFORM \
+        -Draylib_DIR="/mnt/drive_e/wrk/raylib/install-wasm/lib/cmake/raylib" \
+        -DCMAKE_PREFIX_PATH="/mnt/drive_e/wrk/raylib/install-wasm"
+else
+    cmake -B "$BUILD_DIR" \
+        -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
+        -DTARGET_PLATFORM=$PLATFORM
+fi
 
 # Build
 echo ""
 echo "Building..."
-cmake --build build
+cmake --build "$BUILD_DIR"
 
 echo ""
 echo "=========================================="
@@ -195,8 +246,9 @@ echo "Build successful!"
 echo "=========================================="
 echo "Platform:     $PLATFORM"
 echo "Build Type:   $BUILD_TYPE"
-echo "Executable:   ./build/visual-ai"
-echo "To run:       ./build/visual-ai"
+echo "Build Dir:    ./$BUILD_DIR"
+echo "Executable:   ./$BUILD_DIR/missile_cmd"
+echo "To run:       ./$BUILD_DIR/missile_cmd"
 echo ""
 echo "Dependency Cache: ./.deps/"
 echo "  (persists across 'clean' builds)"

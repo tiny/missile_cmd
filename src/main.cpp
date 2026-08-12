@@ -1,6 +1,6 @@
 /*
   main.cpp
-  main source file for missle_cmd
+  main source file for missile_cmd
 
   developer  tiny@solidice.com
   date       11 august 2026

@@ -1,6 +1,9 @@
 # Build artifacts
 build/
-build.win/
+build-win/
+build-wasm/
+build-android/
+build-ios/
 cmake-build-*/
 out/
 external/

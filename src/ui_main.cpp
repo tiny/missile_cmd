@@ -6,6 +6,7 @@
   date       11 august 2026
   copyright  (c) 2026 solidice.com
 */
+#include <cstdlib>
 #include "ui_main.h"
 #include <algorithm>
 #include "centralcore.h" // definition of __now
